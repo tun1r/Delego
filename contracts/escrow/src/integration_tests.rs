@@ -117,6 +117,18 @@ fn test_add_token_by_non_admin_fails() {
 }
 
 #[test]
+fn test_remove_token_by_non_admin_fails() {
+    let t = TestEnv::setup();
+    let escrow_client = EscrowContractClient::new(&t.env, &t.escrow_contract_id);
+
+    assert_eq!(
+        escrow_client.try_remove_token(&t.agent, &t.token_contract_id),
+        Err(Ok(EscrowError::Unauthorized))
+    );
+    assert!(escrow_client.is_token_allowed(&t.token_contract_id));
+}
+
+#[test]
 fn test_remove_token_blocks_future_deposit() {
     let t = TestEnv::setup();
     let escrow_client = EscrowContractClient::new(&t.env, &t.escrow_contract_id);
